@@ -61,10 +61,22 @@ flutter gen-l10n             # Regenerate localization files
 - `response.dart`: Assembles and decrypts multi-frame responses from devices
 - `crc.dart`: CRC8 checksum calculation for data integrity
 
-**Main UI** (`lib/device_connector.dart`)
-- Single-page app that orchestrates the entire WiFi provisioning flow
-- State management handles: scanning, connecting, sending config, logging
-- Uses `StreamController` for internal status communication between BLE callbacks and UI
+**Main UI**
+- `device_connector.dart`: Original single-page app that orchestrates the entire WiFi provisioning flow
+  - State management handles: scanning, connecting, sending config, logging
+  - Uses `StreamController` for internal status communication between BLE callbacks and UI
+- `ble_scan_page.dart`: Standalone BLE scanner page that displays all nearby devices
+  - Shows real-time device discovery with RSSI (signal strength)
+  - Displays device name, ID, advertisement name, and connection status
+  - Automatically navigates to WiFi configuration page when device is tapped
+  - Restarts scan if user chooses to configure more devices
+- `wifi_conf_page.dart`: WiFi configuration page for a connected BLE device
+  - Accepts a `BluetoothDevice` parameter
+  - Automatically connects to the device on page load
+  - Pre-fills current WiFi SSID from system (if permission granted)
+  - Loads saved WiFi password from SharedPreferences if available
+  - Sends encrypted WiFi credentials using the same protocol as device_connector
+  - Shows success/retry dialogs with option to configure more devices
 
 **WiFi Provisioning Protocol**
 1. Scan for BLE devices with platform name "ChargingNet"
@@ -121,6 +133,35 @@ Ensure proper permissions are configured in platform-specific manifest files for
 - Location access (required for BLE scanning on Android)
 - WiFi information access
 
+## Usage Flow
+
+### Complete WiFi Configuration Flow (Recommended)
+
+```dart
+import 'package:misc/ble_scan_page.dart';
+
+// Navigate to scan page - handles entire flow automatically
+await Navigator.push(
+  context,
+  MaterialPageRoute(builder: (context) => const BleScanPage()),
+);
+// User flow: Scan -> Tap device -> Auto-connect -> Configure WiFi -> Success/Retry
+```
+
+### Direct WiFi Configuration (If device is already known)
+
+```dart
+import 'package:misc/wifi_conf_page.dart';
+
+// Navigate directly to WiFi configuration with a known device
+await Navigator.push(
+  context,
+  MaterialPageRoute(
+    builder: (context) => WifiConfPage(device: myBluetoothDevice),
+  ),
+);
+```
+
 ## Testing Strategy
 
 When writing tests:
@@ -128,5 +169,6 @@ When writing tests:
 - Test TEA encryption/decryption with known test vectors
 - Test frame creation/parsing logic with various data sizes
 - Test CRC8 calculation
-- Widget tests for `DeviceConnectorPage` state transitions
+- Widget tests for `DeviceConnectorPage`, `BleScanPage`, and `WifiConfPage` state transitions
 - Test localization string retrieval
+- Test navigation flow between BleScanPage and WifiConfPage

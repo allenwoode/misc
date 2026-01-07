@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:misc/device_connector.dart';
+import 'package:misc/ble_scan_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -31,7 +31,7 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const DeviceConnectorPage(),
+      home: const BleScanPage(),
     );
   }
 }

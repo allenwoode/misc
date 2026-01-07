@@ -448,5 +448,7 @@
   "vibration": "Vibration",
   "vibrateOnNotification": "Vibrate on notification",
   "notificationPermissionRequired": "Notification permission is required. Please enable it in system settings.",
-  "channelName": "Alert Notifications"
+  "channelName": "Alert Notifications",
+  "unknownDevice": "Unknown Device",
+  "connected": "Connected"
 }

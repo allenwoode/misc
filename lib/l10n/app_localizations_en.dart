@@ -62,8 +62,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginFailed => 'Login failed, please check username and password';
 
   @override
-  String get networkError =>
-      'Network error, please check connection and try again';
+  String get networkError => 'Network error, please check connection and try again';
 
   @override
   String get checkingLoginState => 'Checking login status...';
@@ -140,8 +139,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remoteSettings => 'Remote';
 
   @override
-  String get deviceOfflineCannotRemoteSet =>
-      'Device offline, cannot perform remote settings';
+  String get deviceOfflineCannotRemoteSet => 'Device offline, cannot perform remote settings';
 
   @override
   String get deviceLock => 'Device Lock';
@@ -324,8 +322,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deviceUnbind => 'Device Unbind';
 
   @override
-  String get confirmDeviceUnbind =>
-      'Are you sure you want to unbind the current device?';
+  String get confirmDeviceUnbind => 'Are you sure you want to unbind the current device?';
 
   @override
   String get unbind => 'Unbind';
@@ -361,19 +358,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanDeviceQRCode => 'Scan Device QR Code';
 
   @override
-  String get bindFailed =>
-      'Binding failed, please check if device ID is correct';
+  String get bindFailed => 'Binding failed, please check if device ID is correct';
 
   @override
-  String get bindOperationFailed =>
-      'Binding operation failed, please try again';
+  String get bindOperationFailed => 'Binding operation failed, please try again';
 
   @override
   String get loadDeviceListFailed => 'Failed to load device list';
 
   @override
-  String get pleaseSelectAtLeastOneDevice =>
-      'Please select at least one device';
+  String get pleaseSelectAtLeastOneDevice => 'Please select at least one device';
 
   @override
   String get confirmUnbindDevices => 'Confirm Unbind Devices';
@@ -395,8 +389,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noDevicesToUnbind => 'No devices to unbind';
 
   @override
-  String get unbindWarning =>
-      'After unbinding, you will no longer be able to control the device';
+  String get unbindWarning => 'After unbinding, you will no longer be able to control the device';
 
   @override
   String selectedDevicesCount(int count) {
@@ -450,12 +443,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationSettings => 'Notification Settings';
 
   @override
-  String get notificationSettingsSubtitle =>
-      'Manage push notification settings';
+  String get notificationSettingsSubtitle => 'Manage push notification settings';
 
   @override
-  String get notificationFeatureTodo =>
-      'Notification settings feature to be developed';
+  String get notificationFeatureTodo => 'Notification settings feature to be developed';
 
   @override
   String get privacySecurity => 'Privacy & Security';
@@ -476,15 +467,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clearCache => 'Clear Cache';
 
   @override
-  String get clearCacheConfirm =>
-      'Are you sure you want to clear the application cache? This will delete temporary files but will not affect your personal data.';
+  String get clearCacheConfirm => 'Are you sure you want to clear the application cache? This will delete temporary files but will not affect your personal data.';
 
   @override
   String get cacheCleared => 'Cache cleared successfully';
 
   @override
-  String get saveLanguageSettingsFailed =>
-      'Failed to save language settings, please try again';
+  String get saveLanguageSettingsFailed => 'Failed to save language settings, please try again';
 
   @override
   String get feedbackType => 'Feedback Type';
@@ -496,15 +485,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contactInfo => 'Contact Info (Optional)';
 
   @override
-  String get feedbackHint =>
-      'Please describe your issue or suggestion in detail...';
+  String get feedbackHint => 'Please describe your issue or suggestion in detail...';
 
   @override
   String get contactHint => 'Please enter your email or phone number';
 
   @override
-  String get contactHelpText =>
-      'Providing contact information helps us respond to you better';
+  String get contactHelpText => 'Providing contact information helps us respond to you better';
 
   @override
   String get submitFeedback => 'Submit Feedback';
@@ -540,8 +527,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get permissionInsufficient => 'Permission Insufficient';
 
   @override
-  String get cameraPermissionRequired =>
-      'Camera permission is required to scan QR codes. Please enable camera permission in settings.';
+  String get cameraPermissionRequired => 'Camera permission is required to scan QR codes. Please enable camera permission in settings.';
 
   @override
   String get processing => 'Processing...';
@@ -553,12 +539,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bindSuccess => 'Binding success';
 
   @override
-  String get scanInstructions =>
-      'Place the device QR code within the scan frame';
+  String get scanInstructions => 'Place the device QR code within the scan frame';
 
   @override
-  String get scanHint =>
-      'Device will be automatically bound after successful scan';
+  String get scanHint => 'Device will be automatically bound after successful scan';
 
   @override
   String get ready => 'Device ready';
@@ -623,8 +607,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get noAzDevices =>
-      'No BLE devices found, please ensure device is powered on';
+  String get noAzDevices => 'No BLE devices found, please ensure device is powered on';
 
   @override
   String get scanError => 'Scan error';
@@ -680,8 +663,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get waitingForDeviceResponse => 'Waiting for device response...';
 
   @override
-  String get deviceResponseTimeout =>
-      'Device response timeout, please check WiFi password';
+  String get deviceResponseTimeout => 'Device response timeout, please check WiFi password';
 
   @override
   String get foundAzDevicesLabel => 'Found BLE Devices:';
@@ -726,8 +708,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bluetoothRequired => 'Bluetooth Required';
 
   @override
-  String get bluetoothRequiredMessage =>
-      'Bluetooth is required to scan for devices. Would you like to turn it on now?';
+  String get bluetoothRequiredMessage => 'Bluetooth is required to scan for devices. Would you like to turn it on now?';
 
   @override
   String get turnOn => 'Turn On';
@@ -754,8 +735,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pleaseEnterConfirmPassword => 'Please confirm new password';
 
   @override
-  String get passwordsDoNotMatch =>
-      'New password and confirmation do not match';
+  String get passwordsDoNotMatch => 'New password and confirmation do not match';
 
   @override
   String get passwordTooShort => 'Password must be at least 6 characters';
@@ -767,8 +747,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordUpdateSuccess => 'Password updated successfully';
 
   @override
-  String get passwordUpdateFailed =>
-      'Password update failed, please check your current password';
+  String get passwordUpdateFailed => 'Password update failed, please check your current password';
 
   @override
   String get oldPasswordIncorrect => 'Current password is incorrect';
@@ -849,8 +828,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clearAllNotifications => 'Clear All Notifications';
 
   @override
-  String get clearAllNotificationsConfirm =>
-      'Are you sure you want to clear all notifications?';
+  String get clearAllNotificationsConfirm => 'Are you sure you want to clear all notifications?';
 
   @override
   String get justNow => 'Just now';
@@ -877,8 +855,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enableNotifications => 'Enable Notifications';
 
   @override
-  String get receiveDeviceAlertsAndUpdates =>
-      'Receive device alerts and updates';
+  String get receiveDeviceAlertsAndUpdates => 'Receive device alerts and updates';
 
   @override
   String get deviceAlerts => 'Device Alerts';
@@ -898,8 +875,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get enableToReceiveAlertsWhenAppClosed =>
-      'Enable to receive alerts when app is closed';
+  String get enableToReceiveAlertsWhenAppClosed => 'Enable to receive alerts when app is closed';
 
   @override
   String get preferences => 'Preferences';
@@ -917,8 +893,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vibrateOnNotification => 'Vibrate on notification';
 
   @override
-  String get notificationPermissionRequired =>
-      'Notification permission is required. Please enable it in system settings.';
+  String get notificationPermissionRequired => 'Notification permission is required. Please enable it in system settings.';
 
   @override
   String get channelName => 'Alert Notifications';
