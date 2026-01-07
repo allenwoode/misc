@@ -1,0 +1,452 @@
+{
+  "@@locale": "en",
+  "appTitle": "Device Manager",
+  "login": "Login",
+  "logout": "Logout",
+  "username": "Username",
+  "password": "Password",
+  "loginButton": "Login",
+  "loginProblem": "Having trouble logging in?",
+  "resetPassword": "Reset Password",
+  "accountAppeal": "Account Appeal",
+  "cancel": "Cancel",
+  "ok": "OK",
+  "success": "Success",
+  "failed": "Failed",
+  "finish": "Finish",
+  "continueConfig": "Continue",
+  "welcome": "Welcome, {name}!",
+  "@welcome": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "loginFailed": "Login failed, please check username and password",
+  "networkError": "Network error, please try again later",
+  "checkingLoginState": "Checking login status...",
+  "startingApp": "Starting app...",
+  "loginExpired": "Login expired, please login again",
+  "pleaseEnterUsername": "Please enter username",
+  "pleaseEnterPassword": "Please enter password",
+  "passwordLogin": "Password Login",
+  "devices": "Devices",
+  "dashboard": "Dashboard",
+  "mine": "Mine",
+  "iot": "IoT",
+  "searchDeviceIdName": "Search device ID/name",
+  "loadingDevicesFailed": "Failed to load device data",
+  "networkConnectionFailed": "Network connection failed",
+  "serverError": "Server error",
+  "retry": "Retry",
+  "noDeviceData": "No device data",
+  "loadingMoreDevices": "Loading more devices...",
+  "allDevicesLoaded": "All devices loaded ({count} total)",
+  "@allDevicesLoaded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "online": "Online",
+  "offline": "Offline",
+  "usageRate": "Usage",
+  "alerts": "Alerts",
+  "operationLog": "Operation",
+  "remoteSettings": "Remote",
+  "deviceOfflineCannotRemoteSet": "Device offline, cannot perform remote settings",
+  "deviceLock": "Device Lock",
+  "deviceUnlock": "Device Unlock",
+  "uncharged": "Not Charged",
+  "charging": "Charging",
+  "fullyCharged": "Fully Charged",
+  "organizationUnitEmpty": "Organization unit is empty",
+  "confirmExit": "Confirm Exit",
+  "confirmLogoutMessage": "Are you sure you want to log out?",
+  "logoutSuccess": "Logout successful",
+  "logoutFailed": "Logout failed, please try again",
+  "versionUpdate": "Version Update",
+  "aboutUs": "About Us",
+  "versionUpdateTodo": "Already the latest version",
+  "aboutUsTodo": "About us feature to be implemented",
+  "userRoleEmpty": "User role is empty",
+  "user": "User",
+  "confirm": "Confirm",
+  "usageDistribution": "Usage Distribution",
+  "todayAlerts": "Today's Alerts",
+  "operationLogs": "Operation Logs",
+  "notice": "Notice",
+  "alarm": "Warning",
+  "severe": "Severe",
+  "report": "Report",
+  "dispatch": "Dispatch",
+  "event": "Event Report",
+  "todayUsageTop5": "Today's Usage TOP5",
+  "loadDeviceDataFailed": "Failed to load device data!",
+  "remoteOpenCabinetDoor": "Do you want to remotely open cabinet door {slotId}?",
+  "@remoteOpenCabinetDoor": {
+    "placeholders": {
+      "slotId": {
+        "type": "String"
+      }
+    }
+  },
+  "pleaseEnterAdminPassword": "Please enter administrator password",
+  "cabinetDoorOpening": "Opening cabinet door {slotId}...",
+  "@cabinetDoorOpening": {
+    "placeholders": {
+      "slotId": {
+        "type": "String"
+      }
+    }
+  },
+  "cabinetDoorOpenedSuccessfully": "Cabinet door {slotId} opened successfully",
+  "@cabinetDoorOpenedSuccessfully": {
+    "placeholders": {
+      "slotId": {
+        "type": "String"
+      }
+    }
+  },
+  "cabinetDoorOpenFailed": "Failed to open cabinet door {slotId}, please try again",
+  "@cabinetDoorOpenFailed": {
+    "placeholders": {
+      "slotId": {
+        "type": "String"
+      }
+    }
+  },
+  "networkError": "Network error, please check connection and try again",
+  "deviceCannotRemoteClose": "Device cannot be remotely closed",
+  "error": "Error",
+  "loginError": "Login Error",
+  "todayUsage": "Today's Usage",
+  "noUsageRecords": "No usage records",
+  "noUsageDataAvailable": "No usage data available",
+  "operationInfo": "Operation Info",
+  "operationTime": "Operation Time",
+  "usageInfo": "Usage Info",
+  "usageTime": "Usage Time",
+  "inUse": "{port} In Use",
+  "inIdel": "{port} In Idel",
+  "noAlertData": "No alert data",
+  "noAlertInfo": "No alert information",
+  "alertInfo": "Alert Info",
+  "alertTime": "Alert Time",
+  "noLogData": "No log data",
+  "noLogInfo": "No log information",
+  "deviceConnector": "Device Configure",
+  "deviceManagement": "Device Management",
+  "feedback": "Feedback",
+  "settings": "Settings",
+  "deviceUnbind": "Device Unbind",
+  "confirmDeviceUnbind": "Are you sure you want to unbind the current device?",
+  "unbind": "Unbind",
+  "addDevice": "Add Device",
+  "scanQROrEnterID": "Scan QR code or enter device ID manually",
+  "unbindDevices": "Unbind Devices",
+  "batchUnbindDevices": "Batch unbind devices",
+  "deviceAddedSuccessfully": "Device added successfully",
+  "enterDeviceIDManually": "Enter Device ID Manually",
+  "pleaseEnterDeviceID": "Please enter device ID",
+  "bindDevice": "Bind Device",
+  "scanQRCode": "Scan QR Code",
+  "scanDeviceQRCode": "Scan Device QR Code",
+  "bindFailed": "Binding failed, please check if device ID is correct",
+  "bindOperationFailed": "Binding operation failed, please try again",
+  "loadDeviceListFailed": "Failed to load device list",
+  "pleaseSelectAtLeastOneDevice": "Please select at least one device",
+  "confirmUnbindDevices": "Confirm Unbind Devices",
+  "confirmUnbindMessage": "Are you sure you want to unbind the selected {count} devices? This action cannot be undone.",
+  "@confirmUnbindMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unbindingDevices": "Unbinding devices...",
+  "pleaseWaitProcessingDevices": "Please wait, processing {count} devices",
+  "@pleaseWaitProcessingDevices": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noDevicesToUnbind": "No devices to unbind",
+  "unbindWarning": "After unbinding, you will no longer be able to control the device",
+  "selectedDevicesCount": "Selected {count} devices",
+  "@selectedDevicesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectAll": "Select All",
+  "clear": "Clear",
+  "loadingMoreDevices": "Loading more devices...",
+  "allDevicesLoadedCount": "Loaded all {count} devices",
+  "@allDevicesLoadedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unbindCount": "Unbind ({count})",
+  "@unbindCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "successfullyUnbound": "Successfully unbound {count} devices",
+  "@successfullyUnbound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unbindFailedRetry": "Unbind failed, please try again",
+  "unbindMixed": "Successfully unbound {success} devices, {failed} failed",
+  "@unbindMixed": {
+    "placeholders": {
+      "success": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "unbindOperationError": "Unbind operation error, please try again",
+  "selectLanguage": "Select Language",
+  "languageSettings": "Language Settings",
+  "currentLanguage": "Current Language: {language}",
+  "@currentLanguage": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationSettings": "Notification Settings",
+  "notificationSettingsSubtitle": "Manage push notification settings",
+  "notificationFeatureTodo": "Notification settings feature to be developed",
+  "privacySecurity": "Privacy & Security",
+  "privacySecuritySubtitle": "Changing login password",
+  "securityFeatureTodo": "Security settings feature to be developed",
+  "storageManagement": "Storage Management",
+  "storageManagementSubtitle": "Clear cache and local data",
+  "clearCache": "Clear Cache",
+  "clearCacheConfirm": "Are you sure you want to clear the application cache? This will delete temporary files but will not affect your personal data.",
+  "cacheCleared": "Cache cleared successfully",
+  "saveLanguageSettingsFailed": "Failed to save language settings, please try again",
+  "feedbackType": "Feedback Type",
+  "feedbackContent": "Feedback Content",
+  "contactInfo": "Contact Info (Optional)",
+  "feedbackHint": "Please describe your issue or suggestion in detail...",
+  "contactHint": "Please enter your email or phone number",
+  "contactHelpText": "Providing contact information helps us respond to you better",
+  "submitFeedback": "Submit Feedback",
+  "pleaseFillFeedback": "Please enter feedback content",
+  "feedbackSubmitSuccess": "Feedback submitted successfully",
+  "feedbackSubmitFailed": "Submission failed, please try again",
+  "featureSuggestion": "Feature Suggestion",
+  "bugReport": "Bug Report",
+  "usageQuestion": "Usage Question",
+  "deposit": "Place",
+  "withdraw": "Fetch",
+  "other": "Other",
+  "scanDeviceQRCode": "Scan Device QR Code",
+  "permissionInsufficient": "Permission Insufficient",
+  "cameraPermissionRequired": "Camera permission is required to scan QR codes. Please enable camera permission in settings.",
+  "processing": "Processing...",
+  "bindingDevice": "Binding device...",
+  "bindSuccess": "Binding success",
+  "bindFailed": "Binding failed, please check if device ID is correct",
+  "bindOperationFailed": "Binding operation failed, please try again",
+  "scanInstructions": "Place the device QR code within the scan frame",
+  "scanHint": "Device will be automatically bound after successful scan",
+  "ready": "Device ready",
+  "readyForNextDevice": "Ready for next device configuration",
+  "autoConnectingToDevice": "Auto-connecting to {name}...",
+  "@autoConnectingToDevice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "scanningAzDevices": "Scanning BLE devices...",
+  "foundAzDevices": "Found {count} BLE devices",
+  "@foundAzDevices": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "connectedTo": "Connected to {name}",
+  "@connectedTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "connectionFailed": "Connection failed",
+  "disconnected": "Disconnected",
+  "sendingConfig": "Sending configuration...",
+  "configSentSuccess": "Configuration sent successfully",
+  "configSentFailed": "Configuration failed",
+  "connecting": "Connecting...",
+  "scanning": "Scanning...",
+  "scanAzDevices": "Scan BLE evices",
+  "disconnect": "Disconnect",
+  "sendConfig": "Send Config",
+  "startScanning": "Starting scan for BLE devices",
+  "scanComplete": "Scan complete, found {count} devices",
+  "@scanComplete": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noAzDevices": "No BLE devices found, please ensure device is powered on",
+  "scanError": "Scan error",
+  "attemptingConnection": "Attempting to connect to: {name}",
+  "@attemptingConnection": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "connectionSuccess": "Connection successful",
+  "errorConnectFirst": "Please connect to device first",
+  "errorEnterSsid": "Please enter WiFi SSID",
+  "errorEnterPassword": "Please enter WiFi password",
+  "startSendingWifiConfig": "Starting WiFi configuration",
+  "ssid": "SSID",
+  "passwordLength": "Password length",
+  "sendException": "Send exception",
+  "deviceAcceptedConfig": "✓ Device accepted configuration",
+  "deviceRejectedConfig": "✗ Device rejected configuration",
+  "receivingFrame": "Receiving frame",
+  "deviceResponse": "Device response",
+  "frameProcessingError": "Frame processing error",
+  "unknownDataFormat": "Unknown data format",
+  "waitingForDeviceResponse": "Waiting for device response...",
+  "deviceResponseTimeout": "Device response timeout, please check WiFi password",
+  "foundAzDevicesLabel": "Found BLE Devices:",
+  "wifiConfig": "WiFi Configuration",
+  "wifiSsid": "WiFi SSID",
+  "wifiPassword": "WiFi Password",
+  "enterWifiPassword": "Enter WiFi password",
+  "logs": "Message",
+  "receivedNotification": "Received notification",
+  "usageStatus": "Usage Status:",
+  "lockStatus": "Lock Status:",
+  "chargingStatus": "Charging Status:",
+  "pleaseEnableBluetooth": "Please enable Bluetooth",
+  "bluetoothNotEnabled": "Bluetooth not enabled",
+  "bluetoothEnabled": "Bluetooth enabled",
+  "bluetoothRequired": "Bluetooth Required",
+  "bluetoothRequiredMessage": "Bluetooth is required to scan for devices. Would you like to turn it on now?",
+  "turnOn": "Turn On",
+  "changePassword": "Change Password",
+  "oldPassword": "Current Password",
+  "newPassword": "New Password",
+  "confirmPassword": "Confirm Password",
+  "pleaseEnterOldPassword": "Please enter current password",
+  "pleaseEnterNewPassword": "Please enter new password",
+  "pleaseEnterConfirmPassword": "Please confirm new password",
+  "passwordsDoNotMatch": "New password and confirmation do not match",
+  "passwordTooShort": "Password must be at least 6 characters",
+  "updatePassword": "Update Password",
+  "passwordUpdateSuccess": "Password updated successfully",
+  "passwordUpdateFailed": "Password update failed, please check your current password",
+  "oldPasswordIncorrect": "Current password is incorrect",
+  "passwordResetSuccess": "Password reset successfully",
+  "passwordResetFailed": "Password reset failed",
+  "operateCabinetDoor": "Operate Door",
+  "deviceCharging": "Charging",
+  "operatePanel": "Operate Panel",
+  "deviceOnline": "Online",
+  "deviceOffline": "Offline",
+  "lockTimeout": "Open timeout",
+  "remoteOperationSuccess": "Remote Invoke Success",
+  "remoteOperationFailed": "Remote Invoke Failed",
+  "remoteOpenDoor": "Remote Open Door",
+  "remoteOpenAlarm": "Remote Open Alarm",
+  "appVersion": "Version",
+  "searchDevice": "Search Device",
+  "searchDeviceHint": "Enter device ID or name",
+  "search": "Search",
+  "registrationNumber": "Registration No",
+  "officialWebsite": "Official Website",
+  "noMoreData": "No more data",
+  "notifications": "Notifications",
+  "markAllAsRead": "Mark all as read",
+  "clearAll": "Clear all",
+  "noNotificationsYet": "No notifications yet",
+  "youllSeeNotificationsHere": "You'll see notifications here",
+  "clearAllNotifications": "Clear All Notifications",
+  "clearAllNotificationsConfirm": "Are you sure you want to clear all notifications?",
+  "justNow": "Just now",
+  "minutesAgo": "{minutes}m ago",
+  "@minutesAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{hours}h ago",
+  "@hoursAgo": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "daysAgo": "{days}d ago",
+  "@daysAgo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "general": "General",
+  "enableNotifications": "Enable Notifications",
+  "receiveDeviceAlertsAndUpdates": "Receive device alerts and updates",
+  "deviceAlerts": "Device Alerts",
+  "getNotifiedAboutDeviceIssues": "Get notified about device issues",
+  "backgroundService": "Background Service",
+  "backgroundMonitoring": "Background Monitoring",
+  "serviceRunningMonitoringDevices": "Service running • Monitoring {count} devices",
+  "@serviceRunningMonitoringDevices": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "enableToReceiveAlertsWhenAppClosed": "Enable to receive alerts when app is closed",
+  "preferences": "Preferences",
+  "sound": "Sound",
+  "playSoundForNotifications": "Play sound for notifications",
+  "vibration": "Vibration",
+  "vibrateOnNotification": "Vibrate on notification",
+  "notificationPermissionRequired": "Notification permission is required. Please enable it in system settings.",
+  "channelName": "Alert Notifications"
+}

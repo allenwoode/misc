@@ -1,0 +1,132 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project Overview
+
+This is a Flutter application for configuring IoT devices via Bluetooth Low Energy (BLE). The app scans for devices with the platform name "ChargingNet", connects to them, and sends WiFi credentials encrypted using TEA (Tiny Encryption Algorithm) for device provisioning.
+
+## Development Commands
+
+### Running the App
+```bash
+flutter run                    # Run on default device
+flutter run -d linux          # Run on Linux
+flutter run -d windows        # Run on Windows
+flutter run -d chrome         # Run in web browser
+flutter run --release         # Run in release mode
+```
+
+### Building
+```bash
+flutter build apk             # Build Android APK
+flutter build appbundle       # Build Android App Bundle
+flutter build ios             # Build iOS app
+flutter build linux           # Build Linux app
+flutter build windows         # Build Windows app
+flutter build web             # Build web app
+```
+
+### Testing
+```bash
+flutter test                  # Run all tests
+flutter test test/widget_test.dart  # Run specific test file
+```
+
+### Code Analysis & Quality
+```bash
+flutter analyze               # Run static analysis
+flutter pub get               # Install dependencies
+flutter pub upgrade           # Upgrade dependencies
+flutter clean                 # Clean build artifacts
+```
+
+### Localization
+After modifying `.arb` files in `lib/l10n/`:
+```bash
+flutter gen-l10n             # Regenerate localization files
+```
+
+## Architecture
+
+### Core Components
+
+**BLE Communication Layer** (`lib/ble/`)
+- `ble_manager.dart`: Manages BLE scanning, connection, and data transmission
+  - Scans for devices with specific platform name
+  - Handles connection to service UUID `fee7` with characteristics `fec7` (write) and `fec8` (notify)
+  - Manages notification subscriptions for device responses
+- `tea.dart`: TEA encryption/decryption with hardcoded key "hiflying12345678"
+- `frame_createor.dart`: Creates BLE frames from encrypted data (max 17 bytes per frame)
+- `response.dart`: Assembles and decrypts multi-frame responses from devices
+- `crc.dart`: CRC8 checksum calculation for data integrity
+
+**Main UI** (`lib/device_connector.dart`)
+- Single-page app that orchestrates the entire WiFi provisioning flow
+- State management handles: scanning, connecting, sending config, logging
+- Uses `StreamController` for internal status communication between BLE callbacks and UI
+
+**WiFi Provisioning Protocol**
+1. Scan for BLE devices with platform name "ChargingNet"
+2. Connect to device and discover services/characteristics
+3. Build config payload: `[ssid_len][ssid][pwd_len][pwd][userdata_len][userdata][crc8]`
+4. Encrypt payload with TEA
+5. Split into frames (max 17 bytes payload per frame) with header: `[frame_num][total_frames][data_len][...data]`
+6. Send frames repeatedly until receiving "config_success" or "config_fail"
+7. Send "config_ack" confirmation 6 times
+8. Wait for device response (encrypted JSON frames)
+
+**Localization** (`lib/l10n/`)
+- Supports English (`app_en.arb`) and Chinese (`app_zh.arb`)
+- Generated files: `app_localizations.dart`, `app_localizations_en.dart`, `app_localizations_zh.dart`
+- Access via `AppLocalizations.of(context)!`
+
+**Utilities**
+- `services/storage_service.dart`: SharedPreferences wrapper for saving WiFi credentials
+- `widgets/confirm_dialog.dart`: Reusable confirmation dialogs
+- `config/app_colors.dart`: Centralized color definitions
+
+### Key Constants
+- **TEA Encryption Key**: `"hiflying12345678"` (16 chars minimum)
+- **BLE Platform Name**: `"ChargingNet"`
+- **BLE Config ACK**: `"config_ack"`
+- **Service UUID**: `fee7`
+- **Write Characteristic**: `fec7`
+- **Notify Characteristic**: `fec8`
+- **Frame Size**: Max 17 bytes of data per frame (plus 3-byte header)
+
+### Dependencies
+- `flutter_blue_plus`: BLE scanning and communication
+- `network_info_plus`: Get current WiFi SSID
+- `permission_handler`: Request location/Bluetooth permissions
+- `shared_preferences`: Persist WiFi credentials locally
+- `google_fonts`: Custom fonts
+- `intl` + `flutter_localizations`: Internationalization support
+
+## Platform-Specific Notes
+
+### Android
+- Requires location permission to scan for BLE devices and get WiFi SSID
+- Can programmatically turn on Bluetooth via `FlutterBluePlus.turnOn()`
+- Uses `androidUsesFineLocation: true` during scanning
+
+### iOS
+- Cannot programmatically enable Bluetooth; shows dialog prompting user to enable in Settings
+- WiFi SSID may include quotes that need to be stripped
+- Requires location permission granted for `NetworkInfo().getWifiName()`
+
+### Permissions
+Ensure proper permissions are configured in platform-specific manifest files for:
+- Bluetooth/BLE access
+- Location access (required for BLE scanning on Android)
+- WiFi information access
+
+## Testing Strategy
+
+When writing tests:
+- Mock `BluetoothManager` for BLE operations
+- Test TEA encryption/decryption with known test vectors
+- Test frame creation/parsing logic with various data sizes
+- Test CRC8 calculation
+- Widget tests for `DeviceConnectorPage` state transitions
+- Test localization string retrieval
