@@ -106,8 +106,13 @@ class _BleScanPageState extends State<BleScanPage> {
       // Subscribe to scan results
       scanSubscription = FlutterBluePlus.scanResults.listen((results) {
         setState(() {
-          // Update scan results, avoiding duplicates
+          // Update scan results, avoiding duplicates and filtering non-connectable devices
           for (var result in results) {
+            // Skip non-connectable devices
+            if (!result.advertisementData.connectable) {
+              continue;
+            }
+
             final existingIndex = scanResults.indexWhere(
               (r) => r.device.remoteId == result.device.remoteId,
             );
@@ -183,7 +188,6 @@ class _BleScanPageState extends State<BleScanPage> {
         : 'Unknown Device';
     final deviceId = device.remoteId.toString();
     final advName = result.advertisementData.advName;
-    final isConnectable = result.advertisementData.connectable;
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
@@ -234,26 +238,6 @@ class _BleScanPageState extends State<BleScanPage> {
                     color: _getSignalColor(result.rssi),
                   ),
                 ),
-                if (!isConnectable) ...[
-                  const SizedBox(width: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 6,
-                      vertical: 2,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.orange[100],
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: Text(
-                      'Not connectable',
-                      style: TextStyle(
-                        fontSize: 10,
-                        color: Colors.orange[900],
-                      ),
-                    ),
-                  ),
-                ],
               ],
             ),
           ],
