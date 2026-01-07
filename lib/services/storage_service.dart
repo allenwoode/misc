@@ -99,4 +99,26 @@ class StorageService {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getString(_wifiSsidKey + ssid);
   }
+
+  static Future<List<String>> getSavedWifiSsids() async {
+    final prefs = await SharedPreferences.getInstance();
+    final keys = prefs.getKeys();
+    final ssids = <String>[];
+
+    for (var key in keys) {
+      if (key.startsWith(_wifiSsidKey)) {
+        final ssid = key.substring(_wifiSsidKey.length);
+        if (ssid.isNotEmpty) {
+          ssids.add(ssid);
+        }
+      }
+    }
+
+    return ssids;
+  }
+
+  static Future<void> removeWifiConfig(String ssid) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_wifiSsidKey + ssid);
+  }
 }

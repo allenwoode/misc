@@ -73,8 +73,11 @@ flutter gen-l10n             # Regenerate localization files
 - `wifi_conf_page.dart`: WiFi configuration page for a connected BLE device
   - Accepts a `BluetoothDevice` parameter
   - Automatically connects to the device on page load
-  - Pre-fills current WiFi SSID from system (if permission granted)
-  - Loads saved WiFi password from SharedPreferences if available
+  - SSID Selection:
+    - Dropdown selector showing current WiFi SSID, scanned networks, and previously configured networks
+    - WiFi scanning via `wifi_scan` package to discover nearby networks
+    - Refresh button to re-scan for WiFi networks
+    - Auto-loads saved password when selecting a known SSID
   - Sends encrypted WiFi credentials using the same protocol as device_connector
   - Shows success/retry dialogs with option to configure more devices
 
@@ -95,6 +98,10 @@ flutter gen-l10n             # Regenerate localization files
 
 **Utilities**
 - `services/storage_service.dart`: SharedPreferences wrapper for saving WiFi credentials
+  - `saveWifiConfig(ssid, password)`: Save credentials for an SSID
+  - `getWifiConfig(ssid)`: Retrieve saved password for an SSID
+  - `getSavedWifiSsids()`: Get list of all saved SSIDs
+  - `removeWifiConfig(ssid)`: Remove saved credentials
 - `widgets/confirm_dialog.dart`: Reusable confirmation dialogs
 - `config/app_colors.dart`: Centralized color definitions
 
@@ -110,7 +117,8 @@ flutter gen-l10n             # Regenerate localization files
 ### Dependencies
 - `flutter_blue_plus`: BLE scanning and communication
 - `network_info_plus`: Get current WiFi SSID
-- `permission_handler`: Request location/Bluetooth permissions
+- `wifi_scan`: Scan for available WiFi networks
+- `permission_handler`: Request location/Bluetooth permissions (required for both BLE and WiFi scanning)
 - `shared_preferences`: Persist WiFi credentials locally
 - `google_fonts`: Custom fonts
 - `intl` + `flutter_localizations`: Internationalization support
@@ -130,8 +138,9 @@ flutter gen-l10n             # Regenerate localization files
 ### Permissions
 Ensure proper permissions are configured in platform-specific manifest files for:
 - Bluetooth/BLE access
-- Location access (required for BLE scanning on Android)
+- Location access (required for both BLE scanning and WiFi scanning on Android)
 - WiFi information access
+- WiFi scanning capabilities (Android: `ACCESS_WIFI_STATE`, `CHANGE_WIFI_STATE`)
 
 ## Usage Flow
 

@@ -14,6 +14,7 @@ import 'package:misc/services/storage_service.dart';
 import 'package:misc/widgets/confirm_dialog.dart';
 import 'package:network_info_plus/network_info_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:wifi_scan/wifi_scan.dart';
 
 class WifiConfPage extends StatefulWidget {
   final BluetoothDevice device;
@@ -32,19 +33,21 @@ class _WifiConfPageState extends State<WifiConfPage> {
   static const String BLE_CONFIG_ACK = "config_ack";
 
   final BluetoothManager btManager = BluetoothManager();
-  final TextEditingController ssidController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-  final FocusNode ssidFocusNode = FocusNode();
   final FocusNode passwordFocusNode = FocusNode();
 
   bool isConnecting = false;
   bool isConnected = false;
   bool isSending = false;
+  bool isScanning = false;
   bool obscurePassword = true;
   String statusMessage = '';
   List<String> logs = [];
   String? ssidError;
   String? passwordError;
+
+  List<String> availableSsids = [];
+  String? selectedSsid;
 
   final TeaEncryptor _encryptor = TeaEncryptor(TEA_ENCRYPTION_KEY);
   final BleDeviceResponseFrames _responseFrames = BleDeviceResponseFrames();
@@ -64,7 +67,9 @@ class _WifiConfPageState extends State<WifiConfPage> {
   void initState() {
     super.initState();
     _connectToDevice();
+    _loadSavedSsids();
     _getCurrentSsid();
+    _scanWifiNetworks();
   }
 
   @override
@@ -73,6 +78,74 @@ class _WifiConfPageState extends State<WifiConfPage> {
     if (statusMessage.isEmpty) {
       setState(() {
         statusMessage = _l10n.connecting;
+      });
+    }
+  }
+
+  Future<void> _loadSavedSsids() async {
+    final savedSsids = await StorageService.getSavedWifiSsids();
+    setState(() {
+      availableSsids = savedSsids;
+    });
+  }
+
+  Future<void> _scanWifiNetworks() async {
+    setState(() {
+      isScanning = true;
+    });
+
+    try {
+      // Request location permission (required for WiFi scanning)
+      if (await Permission.location.isDenied) {
+        await Permission.location.request();
+      }
+
+      if (!await Permission.location.isGranted) {
+        _addLog('Location permission required for WiFi scanning');
+        setState(() {
+          isScanning = false;
+        });
+        return;
+      }
+
+      // Check if WiFi scan is supported
+      final canScan = await WiFiScan.instance.canStartScan();
+      if (canScan != CanStartScan.yes) {
+        _addLog('WiFi scanning not available');
+        setState(() {
+          isScanning = false;
+        });
+        return;
+      }
+
+      // Start WiFi scan
+      await WiFiScan.instance.startScan();
+
+      // Wait a bit for scan to complete
+      await Future.delayed(const Duration(seconds: 3));
+
+      // Get scan results
+      final results = await WiFiScan.instance.getScannedResults();
+
+      final scannedSsids = results
+          .map((result) => result.ssid)
+          .where((ssid) => ssid.isNotEmpty)
+          .toSet()
+          .toList();
+
+      setState(() {
+        // Merge scanned SSIDs with existing ones, avoiding duplicates
+        final allSsids = <String>{...availableSsids, ...scannedSsids}.toList();
+        allSsids.sort();
+        availableSsids = allSsids;
+        isScanning = false;
+      });
+
+      _addLog('Found ${scannedSsids.length} WiFi networks');
+    } catch (e) {
+      _addLog('WiFi scan error: $e');
+      setState(() {
+        isScanning = false;
       });
     }
   }
@@ -98,12 +171,48 @@ class _WifiConfPageState extends State<WifiConfPage> {
     }
 
     if (currentSSID != null && currentSSID.isNotEmpty) {
-      ssidController.text = currentSSID;
-      final String? password = await StorageService.getWifiConfig(currentSSID);
+      final ssid = currentSSID; // Create non-nullable local variable
+      setState(() {
+        // Add current SSID to the list if not already there
+        if (!availableSsids.contains(ssid)) {
+          availableSsids.insert(0, ssid);
+        }
+        selectedSsid = ssid;
+      });
+
+      final String? password = await StorageService.getWifiConfig(ssid);
       if (password != null && password.isNotEmpty) {
         passwordController.text = password;
       }
     }
+  }
+
+  void _onSsidSelected(String? ssid) {
+    if (ssid == null) return;
+
+    setState(() {
+      selectedSsid = ssid;
+      ssidError = null;
+    });
+
+    _loadPasswordForSsid(ssid);
+  }
+
+  Future<void> _loadPasswordForSsid(String ssid) async {
+    final password = await StorageService.getWifiConfig(ssid);
+    if (password != null && password.isNotEmpty) {
+      setState(() {
+        passwordController.text = password;
+      });
+    } else {
+      setState(() {
+        passwordController.clear();
+      });
+    }
+  }
+
+  String _getActualSsid() {
+    return selectedSsid ?? '';
   }
 
   void _addLog(String message) {
@@ -166,7 +275,7 @@ class _WifiConfPageState extends State<WifiConfPage> {
       return;
     }
 
-    final ssid = ssidController.text.trim();
+    final ssid = _getActualSsid();
     final password = passwordController.text.trim();
 
     setState(() {
@@ -179,7 +288,6 @@ class _WifiConfPageState extends State<WifiConfPage> {
         ssidError = _l10n.errorEnterSsid;
       });
       _addLog(_l10n.errorEnterSsid);
-      ssidFocusNode.requestFocus();
       return;
     }
 
@@ -523,32 +631,84 @@ class _WifiConfPageState extends State<WifiConfPage> {
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
-            TextField(
-              controller: ssidController,
-              focusNode: ssidFocusNode,
-              decoration: InputDecoration(
-                labelText: _l10n.wifiSsid,
-                border: const OutlineInputBorder(),
-                prefixIcon: const Icon(Icons.wifi),
-                errorText: ssidError,
-                errorBorder: OutlineInputBorder(
-                  borderSide: const BorderSide(color: Colors.red, width: 2),
-                  borderRadius: BorderRadius.circular(8),
+
+            // SSID Selector with Scan Button
+            Row(
+              children: [
+                Expanded(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: ssidError != null ? Colors.red : Colors.grey[400]!,
+                        width: ssidError != null ? 2 : 1,
+                      ),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton<String>(
+                        value: selectedSsid,
+                        isExpanded: true,
+                        hint: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          child: Row(
+                            children: [
+                              const Icon(Icons.wifi),
+                              const SizedBox(width: 12),
+                              Text(
+                                availableSsids.isEmpty && !isScanning
+                                    ? 'Tap scan to find networks'
+                                    : _l10n.wifiSsid,
+                              ),
+                            ],
+                          ),
+                        ),
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                        items: availableSsids.map((ssid) => DropdownMenuItem<String>(
+                          value: ssid,
+                          child: Row(
+                            children: [
+                              const Icon(Icons.wifi, size: 20),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Text(
+                                  ssid,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
+                        )).toList(),
+                        onChanged: (isSending || isScanning) ? null : _onSsidSelected,
+                      ),
+                    ),
+                  ),
                 ),
-                focusedErrorBorder: OutlineInputBorder(
-                  borderSide: const BorderSide(color: Colors.red, width: 2),
-                  borderRadius: BorderRadius.circular(8),
+                const SizedBox(width: 8),
+                IconButton(
+                  onPressed: (isSending || isScanning) ? null : _scanWifiNetworks,
+                  icon: isScanning
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.refresh),
+                  tooltip: 'Scan WiFi networks',
+                  style: IconButton.styleFrom(
+                    backgroundColor: Colors.blue[50],
+                    foregroundColor: Colors.blue[700],
+                  ),
+                ),
+              ],
+            ),
+            if (ssidError != null)
+              Padding(
+                padding: const EdgeInsets.only(left: 12, top: 4),
+                child: Text(
+                  ssidError!,
+                  style: const TextStyle(color: Colors.red, fontSize: 12),
                 ),
               ),
-              enabled: !isSending,
-              onChanged: (value) {
-                if (ssidError != null) {
-                  setState(() {
-                    ssidError = null;
-                  });
-                }
-              },
-            ),
             const SizedBox(height: 10),
             TextField(
               controller: passwordController,
@@ -655,9 +815,7 @@ class _WifiConfPageState extends State<WifiConfPage> {
 
   @override
   void dispose() {
-    ssidController.dispose();
     passwordController.dispose();
-    ssidFocusNode.dispose();
     passwordFocusNode.dispose();
     btManager.disconnect();
     _statusController.close();
