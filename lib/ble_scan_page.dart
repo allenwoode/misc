@@ -175,9 +175,6 @@ class _BleScanPageState extends State<BleScanPage> {
   }
 
   String _getDeviceStatus(ScanResult result) {
-    if (result.device.isConnected) {
-      return 'Connected';
-    }
     return '${result.rssi} dBm';
   }
 
@@ -185,7 +182,7 @@ class _BleScanPageState extends State<BleScanPage> {
     final device = result.device;
     final deviceName = device.platformName.isNotEmpty
         ? device.platformName
-        : 'Unknown Device';
+        : _l10n.unknownDevice;
     final deviceId = device.remoteId.toString();
     final advName = result.advertisementData.advName;
 
@@ -194,7 +191,7 @@ class _BleScanPageState extends State<BleScanPage> {
       child: ListTile(
         leading: Icon(
           Icons.bluetooth,
-          color: result.device.isConnected ? Colors.blue : Colors.grey,
+          color: result.device.isConnected ? AppColors.primaryColor : Colors.grey,
           size: 32,
         ),
         title: Text(
@@ -261,10 +258,6 @@ class _BleScanPageState extends State<BleScanPage> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        // leading: IconButton(
-        //   icon: const Icon(Icons.arrow_back, color: Colors.black),
-        //   onPressed: () => Navigator.pop(context),
-        // ),
         title: Text(
           _l10n.scanAzDevices,
           style: const TextStyle(
@@ -277,7 +270,7 @@ class _BleScanPageState extends State<BleScanPage> {
         actions: [
           if (isScanning)
             IconButton(
-              icon: const Icon(Icons.stop, color: Colors.red),
+              icon: const Icon(Icons.stop_circle_sharp, color: Colors.red),
               onPressed: stopScan,
             ),
         ],

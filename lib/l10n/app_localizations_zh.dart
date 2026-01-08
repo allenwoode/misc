@@ -897,4 +897,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get channelName => '告警通知';
+
+  @override
+  String get unknownDevice => '未知设备';
 }

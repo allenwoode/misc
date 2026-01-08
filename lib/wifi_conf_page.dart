@@ -141,7 +141,7 @@ class _WifiConfPageState extends State<WifiConfPage> {
         isScanning = false;
       });
 
-      _addLog('Found ${scannedSsids.length} WiFi networks');
+      _addLog('发现 ${scannedSsids.length} WiFi 网络');
     } catch (e) {
       _addLog('WiFi scan error: $e');
       setState(() {
@@ -254,6 +254,9 @@ class _WifiConfPageState extends State<WifiConfPage> {
           context: context,
           title: _l10n.failed,
           message: _l10n.connectionFailed,
+          cancelText: _l10n.cancel,
+          confirmText: _l10n.confirm,
+          confirmButtonColor: AppColors.primaryColor,
         );
         Navigator.pop(context);
       }

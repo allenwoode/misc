@@ -897,4 +897,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get channelName => 'Alert Notifications';
+
+  @override
+  String get unknownDevice => 'Unknown Device';
 }

@@ -1774,6 +1774,8 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Alert Notifications'**
   String get channelName;
+
+  String get unknownDevice;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

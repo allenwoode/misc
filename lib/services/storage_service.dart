@@ -6,6 +6,7 @@ class StorageService {
   static const String _tokenExpiryKey = 'token_expiry';
   static const String _loginTimeKey = 'login_time';
   static const String _wifiSsidKey = 'wifi_ssid_';
+  static const String _guideShownKey = 'guide_shown';
 
   static Future<void> saveToken(String token) async {
     final prefs = await SharedPreferences.getInstance();
@@ -120,5 +121,20 @@ class StorageService {
   static Future<void> removeWifiConfig(String ssid) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_wifiSsidKey + ssid);
+  }
+
+  static Future<void> setGuideShown() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_guideShownKey, true);
+  }
+
+  static Future<bool> hasGuideBeenShown() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_guideShownKey) ?? false;
+  }
+
+  static Future<void> resetGuideShown() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_guideShownKey);
   }
 }

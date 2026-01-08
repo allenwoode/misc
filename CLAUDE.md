@@ -62,12 +62,21 @@ flutter gen-l10n             # Regenerate localization files
 - `crc.dart`: CRC8 checksum calculation for data integrity
 
 **Main UI**
+- `guide_page.dart`: Interactive usage guide (shown on first launch)
+  - 6-step walkthrough with visual icons and descriptions
+  - Page indicators showing progress through guide
+  - "Skip" button to jump directly to BLE scan
+  - "Get Started" button on final page
+  - Accessible via help button (?) in BLE scan page
+  - Guide shown status saved in SharedPreferences - skipped or completed guide won't show again
+  - Long-press help button (?) to reset guide status for testing
 - `device_connector.dart`: Original single-page app that orchestrates the entire WiFi provisioning flow
   - State management handles: scanning, connecting, sending config, logging
   - Uses `StreamController` for internal status communication between BLE callbacks and UI
 - `ble_scan_page.dart`: Standalone BLE scanner page that displays all nearby devices
   - Shows real-time device discovery with RSSI (signal strength)
   - Displays device name, ID, advertisement name, and connection status
+  - Help button (?) in app bar to access guide page
   - Automatically navigates to WiFi configuration page when device is tapped
   - Restarts scan if user chooses to configure more devices
 - `wifi_conf_page.dart`: WiFi configuration page for a connected BLE device
@@ -97,11 +106,16 @@ flutter gen-l10n             # Regenerate localization files
 - Access via `AppLocalizations.of(context)!`
 
 **Utilities**
-- `services/storage_service.dart`: SharedPreferences wrapper for saving WiFi credentials
-  - `saveWifiConfig(ssid, password)`: Save credentials for an SSID
-  - `getWifiConfig(ssid)`: Retrieve saved password for an SSID
-  - `getSavedWifiSsids()`: Get list of all saved SSIDs
-  - `removeWifiConfig(ssid)`: Remove saved credentials
+- `services/storage_service.dart`: SharedPreferences wrapper for app preferences
+  - WiFi Configuration:
+    - `saveWifiConfig(ssid, password)`: Save credentials for an SSID
+    - `getWifiConfig(ssid)`: Retrieve saved password for an SSID
+    - `getSavedWifiSsids()`: Get list of all saved SSIDs
+    - `removeWifiConfig(ssid)`: Remove saved credentials
+  - Guide Management:
+    - `setGuideShown()`: Mark guide as shown (called when skipped or completed)
+    - `hasGuideBeenShown()`: Check if guide has been shown before
+    - `resetGuideShown()`: Reset guide status (for testing)
 - `widgets/confirm_dialog.dart`: Reusable confirmation dialogs
 - `config/app_colors.dart`: Centralized color definitions
 
@@ -144,6 +158,14 @@ Ensure proper permissions are configured in platform-specific manifest files for
 
 ## Usage Flow
 
+### App Launch Flow
+
+The app uses a splash screen to check if the guide has been shown before:
+
+1. **First Launch**: Shows `GuidePage` with 6-step walkthrough
+2. **Subsequent Launches**: Goes directly to `BleScanPage`
+3. **Manual Access**: Help button (?) available in BLE scan page
+
 ### Complete WiFi Configuration Flow (Recommended)
 
 ```dart
@@ -155,6 +177,16 @@ await Navigator.push(
   MaterialPageRoute(builder: (context) => const BleScanPage()),
 );
 // User flow: Scan -> Tap device -> Auto-connect -> Configure WiFi -> Success/Retry
+```
+
+### Reset Guide for Testing
+
+```dart
+import 'package:misc/services/storage_service.dart';
+
+// Reset guide shown status
+await StorageService.resetGuideShown();
+// Or: Long-press the help (?) button in BLE scan page
 ```
 
 ### Direct WiFi Configuration (If device is already known)
